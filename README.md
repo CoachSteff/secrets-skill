@@ -1,6 +1,8 @@
-# Secrets-skill
+# Secrets skill
 
-Door Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live).
+By Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live).
+
+**English** · [Nederlands](LEESMIJ.md)
 
 [![Release](https://img.shields.io/github/v/release/CoachSteff/secrets-skill?color=00BFFF&label=release)](https://github.com/CoachSteff/secrets-skill/releases)
 [![Licence: MIT](https://img.shields.io/github/license/CoachSteff/secrets-skill?color=659E2E)](LICENSE)
@@ -8,37 +10,35 @@ Door Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live).
 [![Purpose: educational example](https://img.shields.io/badge/purpose-educational%20example-393939)](CONTRIBUTING.md)
 [![Contributions: not accepted](https://img.shields.io/badge/contributions-not%20accepted-393939)](CONTRIBUTING.md)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-393939)](https://www.python.org)
-[![macOS | Windows | Linux](https://img.shields.io/badge/os-macOS%20%7C%20Windows%20%7C%20Linux-393939)](#installeren-één-keer)
+[![macOS | Windows | Linux](https://img.shields.io/badge/os-macOS%20%7C%20Windows%20%7C%20Linux-393939)](#install-once)
 
-> **Lesmateriaal, geen gemeenschapsproject.** Kopieer, fork en pas het vrij aan onder de MIT-licentie, zonder de
-> naam CoachSteff. Issues en pull requests worden niet behandeld; zie [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Teaching material, not a community project.** Copy, fork and adapt it freely under the MIT licence, without the
+> CoachSteff name. Issues and pull requests are not handled; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Een skill voor je AI-agent (Claude Code, Codex, Gemini CLI, Cursor, …) die je API-sleutels en
-wachtwoorden bewaart in de beveiligde kluis van je eigen computer, in plaats van in een bestand
-of in een chat.
+A skill for your AI agent (Claude Code, Codex, Gemini CLI, Cursor, …) that keeps your API keys
+and passwords in your own computer's secure vault, instead of in a file or a chat.
 
-| Systeem | Kluis |
+| System | Vault |
 |---|---|
-| macOS | Sleutelhangertoegang (Keychain) |
-| Windows | Referentiebeheer (Credential Manager) |
-| Linux | Secret Service (GNOME Keyring of KWallet) |
+| macOS | Keychain |
+| Windows | Credential Manager |
+| Linux | Secret Service (GNOME Keyring or KWallet) |
 
-## Waarom
+## Why
 
-Een sleutel in een `.env`-bestand belandt vroeg of laat in git. Een sleutel die je in een chat
-plakt, staat in een log bij iemand anders. In de kluis is hij versleuteld, en ontgrendeld zolang
-jij aangemeld bent.
+A key in a `.env` file ends up in git sooner or later. A key you paste into a chat sits in
+someone else's log. In the vault it is encrypted, and unlocked only while you are signed in.
 
-## Installeren (één keer)
+## Install (once)
 
-Je hebt Python 3.9 of nieuwer nodig.
+You need Python 3.9 or newer.
 
-1. Kopieer de map `secrets` naar de skills-map van je agent, bijvoorbeeld `~/.claude/skills/`
-   voor Claude Code.
-2. Open een terminal in die map `secrets` en installeer de bibliotheek
-   [keyring](https://pypi.org/project/keyring/):
+1. Copy the `secrets` folder into your agent's skills folder, for example `~/.claude/skills/`
+   for Claude Code.
+2. Open a terminal in that `secrets` folder and install the
+   [keyring](https://pypi.org/project/keyring/) library:
 
-   **macOS en Linux**
+   **macOS and Linux**
    ```bash
    python3 -m venv .venv
    .venv/bin/pip install keyring
@@ -50,44 +50,42 @@ Je hebt Python 3.9 of nieuwer nodig.
    .venv\Scripts\pip install keyring
    ```
 
-3. Test: `python3 scripts/secret.py doctor` (Windows: `py scripts\secret.py doctor`). Je ziet
-   welke kluis gebruikt wordt.
+3. Test it: `python3 scripts/secret.py doctor` (Windows: `py scripts\secret.py doctor`). It shows
+   which vault is in use.
 
-## Gebruiken
+## Use
 
-Een sleutel bewaren doe je **zelf**, in je terminal. Je typt of plakt de waarde in een verborgen
-veld:
+You store a key **yourself**, in your terminal. You type or paste the value into a hidden field:
 
 ```bash
 python3 scripts/secret.py set openai-key
 ```
 
-Daarna vraag je aan je agent wat je wil, bijvoorbeeld "start mijn app met de OpenAI-sleutel".
-Die gebruikt dan:
+Then you ask your agent for what you want, for example "start my app with the OpenAI key". It
+runs:
 
 ```bash
 python3 scripts/secret.py run OPENAI_API_KEY=openai-key -- python app.py
 ```
 
-Andere commando's: `check <naam>`, `delete <naam>`, `get <naam>`, `doctor`.
+Other commands: `check <name>`, `delete <name>`, `get <name>`, `doctor`.
 
-Er is bewust geen commando dat al je sleutels opsomt, en het script schrijft nergens een lijst
-weg. Ook een naam als `bank-pass` verraadt al iets. Onthoud dus zelf welke namen je gebruikt. Op
-een Mac vind je ze in Sleutelhangertoegang, onder `secrets-skill:`.
+There is deliberately no command that lists all your keys, and the script never writes a list
+anywhere. Even a name like `bank-pass` gives something away. So remember which names you use. On
+a Mac you find them in Keychain Access, under `secrets-skill:`.
 
-## Goed om te weten
+## Good to know
 
-- **Elke computer heeft zijn eigen kluis.** Werk je op twee toestellen, dan bewaar je de sleutel
-  op allebei.
-- **De Wachtwoorden-app op een Mac is iets anders.** Die toont je iCloud-sleutelhanger. Deze skill
-  schrijft naar de lokale sleutelhanger, zodat je agent er ook zonder jou bij kan.
-- **Linux zonder bureaublad (server, WSL):** daar draait vaak geen kluis, en dan zegt het script
-  "no vault found". Op een desktop-Linux werkt het meteen. Op WSL kan je beter de sleutel als
-  omgevingsvariabele in je sessie zetten dan hem in een bestand te bewaren.
-- **Heb je een sleutel ooit in een chat of bestand gezet?** Maak dan bij de aanbieder een nieuwe
-  aan en verwijder de oude. Verplaatsen alleen is niet genoeg.
+- **Every computer has its own vault.** If you work on two devices, store the key on both.
+- **The Passwords app on a Mac is something else.** It shows your iCloud Keychain. This skill
+  writes to the local login keychain, so your agent can reach it without you.
+- **Linux without a desktop (servers, WSL):** there is often no vault running, and the script
+  says "no vault found". On a desktop Linux it works straight away. On WSL, setting the key as an
+  environment variable for your session is better than keeping it in a file.
+- **Ever put a key in a chat or a file?** Create a new one at the provider and delete the old
+  one. Moving it is not enough.
 
-## Licentie
+## Licence
 
-Code en documentatie: [MIT](LICENSE). De naam CoachSteff: alle rechten voorbehouden, zie
+Code and documentation: [MIT](LICENSE). The CoachSteff name: all rights reserved, see
 [TRADEMARKS.md](TRADEMARKS.md).

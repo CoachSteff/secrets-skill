@@ -1,7 +1,7 @@
 ---
 title: Backlog — secrets-skill
 project: secrets-skill
-next_id: 5
+next_id: 6
 last_groomed: 2026-12-15
 ---
 
@@ -21,6 +21,10 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-005 Make the README English, with a Dutch LEESMIJ.md  `P1`
+- Done: 2026-12-15 · evidence: README.md in English, LEESMIJ.md in Dutch, each links the other at the top · source: Steff
+- Released: v0.1.1
+
 ### B-001 Build a cross-platform secrets skill  `P1`
 - Done: 2026-12-15 · evidence: macOS run of set, check, get, run (exit 7 passed through), delete, empty value refused, unknown name and bad usage exit non-zero; no file written outside the vault
 - Released: v0.1.0
