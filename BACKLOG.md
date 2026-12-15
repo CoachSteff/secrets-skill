@@ -1,7 +1,7 @@
 ---
 title: Backlog — secrets-skill
 project: secrets-skill
-next_id: 6
+next_id: 7
 last_groomed: 2026-12-15
 ---
 
@@ -21,6 +21,10 @@ last_groomed: 2026-12-15
 ## Blocked
 
 ## Done
+### B-006 Rename LEESMIJ.md to README.nl.md  `P2`
+- Done: 2026-12-15 · evidence: README.nl.md present, README.md links it, no LEESMIJ references left · source: Steff
+- Released: v0.1.2
+
 ### B-005 Make the README English, with a Dutch LEESMIJ.md  `P1`
 - Done: 2026-12-15 · evidence: README.md in English, LEESMIJ.md in Dutch, each links the other at the top · source: Steff
 - Released: v0.1.1

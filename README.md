@@ -2,7 +2,7 @@
 
 By Steff Vanhaverbeke, [CoachSteff.live](https://coachsteff.live).
 
-**English** · [Nederlands](LEESMIJ.md)
+**English** · [Nederlands](README.nl.md)
 
 [![Release](https://img.shields.io/github/v/release/CoachSteff/secrets-skill?color=00BFFF&label=release)](https://github.com/CoachSteff/secrets-skill/releases)
 [![Licence: MIT](https://img.shields.io/github/license/CoachSteff/secrets-skill?color=659E2E)](LICENSE)
